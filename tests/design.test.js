@@ -96,7 +96,7 @@ test('the hero opens on its heading and keeps the scope line under the intro',()
 });
 
 test('no middle-dot meta strings, dashes or arrows in copy and templates',()=>{
- const tells=/ · |[—–]|[←-⇿➔➜]/;
+ const tells=/ \u00b7 |[\u2014\u2013]|[\u2190-\u21ff\u2794\u279c]/;
  for(const lang of ['en','da'])for(const [key,value] of Object.entries(copy[lang]))assert.doesNotMatch(String(value),tells,`${lang}.${key}`);
  for(const [n,line] of build.split('\n').entries()){const found=line.match(tells);assert.ok(!found,`scripts/build.js line ${n+1}: "${found&&line.slice(Math.max(0,found.index-30),found.index+30)}"`);}
 });
