@@ -3,7 +3,7 @@
 Static English/Danish monthly cash-salary estimate for tax year 2026. Uses the visitor's current tax-card withholding rate and monthly allowance. This does not calculate the annual tax card or municipal/church tax bands. No tracking, uploads or paid services.
 
 ## Run
-Node 20+. `npm run check` runs unit tests then writes `dist/`. Set `SITE_URL` to the actual HTTPS origin before building. Publish `dist/` to Cloudflare Pages as static assets, with no Functions. CI uses only `[self-hosted, Linux, X64]`.
+Node 20+. `npm run check` runs unit tests then writes `dist/`. Set `SITE_URL` to the actual HTTPS origin before building. Publish `dist/` to Cloudflare Pages as static assets, with no Functions. CI runs tests and builds on a standard GitHub-hosted `ubuntu-24.04` runner. It does not deploy.
 
 ## Grounding
 - https://skat.dk/borger/am-bidrag
