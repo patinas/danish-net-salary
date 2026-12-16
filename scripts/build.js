@@ -24,7 +24,97 @@ const stRows=l==='da'?[['Bruttol\u00f8n',st.gross,''],['Eget pensionsbidrag (5%)
 const stTable=stRows.map(([a,b,c])=>`<tr><td>${a}</td><td>${f2(b)}</td><td>${c}</td></tr>`).join('');
 const pensRows=[0,5,10,15].map(p=>{const r=salary({gross:35000,rate:38,deduction:5000,pension:p,atp:100,yearOfBirth:1990,card:'main'}),z=salary({gross:35000,rate:38,deduction:5000,pension:0,atp:100,yearOfBirth:1990,card:'main'});return `<tr><td>${p}%</td><td>${f2(r.employeePension)}</td><td>${f2(r.net)}</td><td>${f2(z.net-r.net)}</td></tr>`;}).join('');
 const pz=salary({gross:35000,rate:38,deduction:5000,pension:0,atp:100,yearOfBirth:1990,card:'main'}),p10=salary({gross:35000,rate:38,deduction:5000,pension:10,atp:100,yearOfBirth:1990,card:'main'});
-const payslipPage=l==='da'?`<h1>Fra bruttol\u00f8n til udbetalt: trin for trin</h1><p>En lønseddel kan se uoverskuelig ud, men rækkefølgen er fast. Skat beskriver, at arbejdsgiveren trækker am-bidraget af lønnen, efter at ATP og eget pensionsbidrag er fratrukket, men før den øvrige skat trækkes. Her er hele kæden regnet igennem med sidens egen motor.</p><h2>Eksempel: 35.000 kr. i månedsløn</h2><p>Eksemplet bruger et hovedkort med 38% trækprocent og 5.000 kr. i månedsfradrag, 5% eget pensionsbidrag og 100 kr. i ATP. Tallene er til illustration. Dine egne tal står på dit skattekort og din lønseddel.</p><table><thead><tr><th>Trin</th><th>Kr. pr. måned</th><th>Bemærkning</th></tr></thead><tbody>${stTable}</tbody></table><h2>Hvorfor rækkefølgen betyder noget</h2><p>Fordi pension og ATP trækkes først, er AM-grundlaget lavere end bruttolønnen. Det gør også AM-bidraget og den skat, der bliver trukket, lavere. Derfor falder udbetalingen ikke krone for krone, når du sætter mere ind på pension.</p><h2>Hvad koster en højere egen pension i udbetalt løn?</h2><p>Samme løn, trækprocent, fradrag og ATP som ovenfor, men med forskellige egne pensionsprocenter:</p><table><thead><tr><th>Egen pension</th><th>Indbetalt pr. måned</th><th>Udbetalt</th><th>Mindre udbetalt end uden pension</th></tr></thead><tbody>${pensRows}</tbody></table><p>Ved ${f2(p10.employeePension)} kr. i egen pension falder udbetalingen med ${f2(pz.net-p10.net)} kr. Det er mindre end beløbet på pensionsopsparingen. Overslaget gælder kun denne konstruktion. Hvis din pensionsordning er bygget anderledes, eller din arbejdsgiver også betaler ind, kan din lønseddel afvige.</p><h2>Hvad regnes ikke med her?</h2><p>Overslaget omfatter ikke arbejdsgiverbetalt pension, personalegoder, tillæg, løntræk, ferie eller regulering af skat på årsopgørelsen. Se <a href="/da/method/">metoden</a> for hvad motoren gør, og <a href="/da/am-bidrag/">hvad am-bidrag gælder for</a>. Prøv dine egne tal i <a href="/da/">beregneren</a>.</p>`:`<h1>From gross salary to take-home pay, step by step</h1><p>A payslip can look crowded, but the order is fixed. The Danish Tax Agency describes that your employer withholds the AM contribution after ATP and your own pension are deducted, but before the other tax is withheld. Here the whole chain is worked through with this site's own engine.</p><h2>Example: DKK 35,000 monthly salary</h2><p>The example uses a main card with 38% withholding and a DKK 5,000 monthly allowance, 5% own pension and DKK 100 ATP. The figures are for illustration. Your own are on your tax card and payslip.</p><table><thead><tr><th>Step</th><th>DKK per month</th><th>Note</th></tr></thead><tbody>${stTable}</tbody></table><h2>Why the order matters</h2><p>Because pension and ATP come off first, the AM base is lower than gross salary. That also lowers the AM contribution and the tax withheld. So take-home pay does not fall krone for krone when you put more into pension.</p><h2>What does a higher own pension cost in take-home pay?</h2><p>Same salary, withholding rate, allowance and ATP as above, with different own pension percentages:</p><table><thead><tr><th>Own pension</th><th>Paid in per month</th><th>Take-home</th><th>Less take-home than with no pension</th></tr></thead><tbody>${pensRows}</tbody></table><p>At DKK ${f2(p10.employeePension)} of own pension, take-home pay falls by DKK ${f2(pz.net-p10.net)}. That is less than the amount going into the pension. The estimate applies only to this set-up. If your pension scheme is built differently or your employer also pays in, your payslip can differ.</p><h2>What is not included</h2><p>The estimate leaves out employer-paid pension, benefits in kind, supplements, payroll deductions, holiday pay and any adjustment on the annual statement. See the <a href="/en/method/">method</a> for what the engine does and <a href="/en/am-bidrag/">what the AM contribution applies to</a>. Try your own figures in the <a href="/en/">calculator</a>.</p>`;
+const payslipComparison={
+  da:`<section id="payslip-comparison">
+<h2>Hvorfor viser beregneren mere, end du fik udbetalt?</h2>
+<p><strong>Fiktivt eksempel for 2026.</strong> Du regner med hovedkortet og får et overslag på 18.993,12 kr. På den fiktive lønseddel står der 17.283,12 kr. til udbetaling. Begge bruger 32.000 kr. i bruttoløn for måneden, 38 % i trækprocent, 5 % i eget pensionsbidrag og 100 kr. i eget ATP-bidrag. Personen betaler am-bidrag. Hovedkortets månedsfradrag i eksemplet er 4.500 kr.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Se på denne linje</th>
+<th scope="col">Overslag med hovedkort</th>
+<th scope="col">Fiktiv lønseddel med bikort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Am-bidrag</th>
+<td>2.424,00 kr.</td>
+<td>2.424,00 kr.</td>
+</tr>
+<tr>
+<th scope="row">Månedsfradrag brugt</th>
+<td>4.500,00 kr.</td>
+<td>0,00 kr.</td>
+</tr>
+<tr>
+<th scope="row">A-skat</th>
+<td>8.882,88 kr.</td>
+<td>10.592,88 kr.</td>
+</tr>
+<tr>
+<th scope="row">Udbetalt</th>
+<td>18.993,12 kr.</td>
+<td>17.283,12 kr.</td>
+</tr>
+</tbody>
+</table>
+<p>Her er am-bidraget ens. Forskellen på 1.710 kr. ligger i A-skatten: Bikortet bruger ikke månedsfradraget, og 38 % af 4.500 kr. er 1.710 kr. En forskel som denne er en grund til at tjekke skattekortet, ikke et bevis på, at arbejdsgiveren har lavet en fejl.</p>
+<p><strong>Tjek i denne rækkefølge:</strong></p>
+<ol>
+<li>Sammenlign den samme lønperiode i 2026. Start med bruttolønnen på lønsedlen, ikke beløbet på bankkontoen.</li>
+<li>Sammenlign dit eget pensionsbidrag og dit eget ATP-bidrag. Brug ikke den samlede pension, hvis den også omfatter arbejdsgiverens del. Tjek derefter am-bidraget.</li>
+<li>Hvis am-bidraget stemmer, men A-skatten afviger, så tjek trækprocenten og det anvendte fradrag. Du kan se dit skattekort øverst på din forskudsopgørelse i TastSelv. Spørg udbetaleren, hvilket kort de bruger. Hovedkortet må kun bruges ét sted. Hvis udbetaleren bruger det forkerte kort, så bed dem hente det rigtige.</li>
+<li>Hvis skatten stemmer, men udbetalingen stadig afviger, så kig efter andre løntræk, tillæg eller efterreguleringer. Beregneren laver et overslag over almindelig løn i penge. Spørg lønkontoret, hvis en post er uklar.</li>
+</ol>
+<p>Kilder: <a href="https://skat.dk/borger/hovedkort-bikort-og-frikort">Skat: hovedkort og bikort</a> · <a href="https://skat.dk/borger/am-bidrag">Skat: am-bidrag</a> · <a href="https://skat.dk/erhverv/ansatte-og-loen/indberet-loen-eindkomst/skat-af-ansattes-loen">Skat: A-skat og am-bidrag af ansattes løn</a></p>
+</section>`,
+  en:`<section id="payslip-comparison">
+<h2>Why does the calculator show more than you were paid?</h2>
+<p><strong>Fictional example for 2026.</strong> Your estimate using the primary tax card (hovedkort) is DKK 18,993.12. The fictional payslip shows take-home pay of DKK 17,283.12. Both use DKK 32,000 in monthly gross pay, a 38% withholding rate, a 5% employee pension contribution and DKK 100 in employee ATP. The employee pays the labour market contribution (AM). The primary tax card in this example has a monthly allowance of DKK 4,500.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Line to check</th>
+<th scope="col">Estimate using the primary tax card</th>
+<th scope="col">Fictional payslip using the secondary tax card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">AM contribution</th>
+<td>DKK 2,424.00</td>
+<td>DKK 2,424.00</td>
+</tr>
+<tr>
+<th scope="row">Monthly allowance applied</th>
+<td>DKK 4,500.00</td>
+<td>DKK 0.00</td>
+</tr>
+<tr>
+<th scope="row">Income tax withheld (A-skat)</th>
+<td>DKK 8,882.88</td>
+<td>DKK 10,592.88</td>
+</tr>
+<tr>
+<th scope="row">Take-home pay</th>
+<td>DKK 18,993.12</td>
+<td>DKK 17,283.12</td>
+</tr>
+</tbody>
+</table>
+<p>The AM contribution is the same in both columns. The DKK 1,710 difference is in the income tax withheld: the secondary tax card (bikort) does not apply the monthly allowance, and 38% of DKK 4,500 is DKK 1,710. A gap like this is a reason to check which tax card was used. It does not prove your employer made a mistake.</p>
+<p><strong>Check in this order:</strong></p>
+<ol>
+<li>Compare the same pay period in 2026. Start with the gross pay on your payslip, not the amount that reached your bank account.</li>
+<li>Compare your employee pension and ATP contributions. Do not use the combined pension amount if it includes the employer's share. Then check the AM contribution.</li>
+<li>If AM matches but the income tax withheld differs, check the withholding rate and the allowance applied. You can see your tax card at the top of your preliminary income assessment (forskudsopgørelse) in TastSelv. Ask your payer which card they use. Only one payer can use your primary tax card (hovedkort). If a payer is using the wrong card, ask them to retrieve the right one.</li>
+<li>If the tax lines match but your take-home pay still differs, look for other payroll deductions, supplements or adjustments. The calculator estimates ordinary cash pay. Ask your payroll team about any line you do not recognise.</li>
+</ol>
+<p>Sources: <a href="https://skat.dk/en-us/individuals/tax-card">Danish Tax Agency: tax cards</a> · <a href="https://skat.dk/borger/am-bidrag">AM contribution (in Danish)</a> · <a href="https://skat.dk/en-us/individuals/taxation-in-denmark/setting-up-life-in-denmark/first-steps/see-example-of-payslip">Danish Tax Agency: example payslip</a></p>
+</section>`
+};
+const payslipPage=l==='da'?`<h1>Fra bruttol\u00f8n til udbetalt: trin for trin</h1><p>En lønseddel kan se uoverskuelig ud, men rækkefølgen er fast. Skat beskriver, at arbejdsgiveren trækker am-bidraget af lønnen, efter at ATP og eget pensionsbidrag er fratrukket, men før den øvrige skat trækkes. Her er hele kæden regnet igennem med sidens egen motor.</p><h2>Eksempel: 35.000 kr. i månedsløn</h2><p>Eksemplet bruger et hovedkort med 38% trækprocent og 5.000 kr. i månedsfradrag, 5% eget pensionsbidrag og 100 kr. i ATP. Tallene er til illustration. Dine egne tal står på dit skattekort og din lønseddel.</p><table><thead><tr><th>Trin</th><th>Kr. pr. måned</th><th>Bemærkning</th></tr></thead><tbody>${stTable}</tbody></table>${payslipComparison.da}<h2>Hvorfor rækkefølgen betyder noget</h2><p>Fordi pension og ATP trækkes først, er AM-grundlaget lavere end bruttolønnen. Det gør også AM-bidraget og den skat, der bliver trukket, lavere. Derfor falder udbetalingen ikke krone for krone, når du sætter mere ind på pension.</p><h2>Hvad koster en højere egen pension i udbetalt løn?</h2><p>Samme løn, trækprocent, fradrag og ATP som ovenfor, men med forskellige egne pensionsprocenter:</p><table><thead><tr><th>Egen pension</th><th>Indbetalt pr. måned</th><th>Udbetalt</th><th>Mindre udbetalt end uden pension</th></tr></thead><tbody>${pensRows}</tbody></table><p>Ved ${f2(p10.employeePension)} kr. i egen pension falder udbetalingen med ${f2(pz.net-p10.net)} kr. Det er mindre end beløbet på pensionsopsparingen. Overslaget gælder kun denne konstruktion. Hvis din pensionsordning er bygget anderledes, eller din arbejdsgiver også betaler ind, kan din lønseddel afvige.</p><h2>Hvad regnes ikke med her?</h2><p>Overslaget omfatter ikke arbejdsgiverbetalt pension, personalegoder, tillæg, løntræk, ferie eller regulering af skat på årsopgørelsen. Se <a href="/da/method/">metoden</a> for hvad motoren gør, og <a href="/da/am-bidrag/">hvad am-bidrag gælder for</a>. Prøv dine egne tal i <a href="/da/">beregneren</a>.</p>`:`<h1>From gross salary to take-home pay, step by step</h1><p>A payslip can look crowded, but the order is fixed. The Danish Tax Agency describes that your employer withholds the AM contribution after ATP and your own pension are deducted, but before the other tax is withheld. Here the whole chain is worked through with this site's own engine.</p><h2>Example: DKK 35,000 monthly salary</h2><p>The example uses a main card with 38% withholding and a DKK 5,000 monthly allowance, 5% own pension and DKK 100 ATP. The figures are for illustration. Your own are on your tax card and payslip.</p><table><thead><tr><th>Step</th><th>DKK per month</th><th>Note</th></tr></thead><tbody>${stTable}</tbody></table>${payslipComparison.en}<h2>Why the order matters</h2><p>Because pension and ATP come off first, the AM base is lower than gross salary. That also lowers the AM contribution and the tax withheld. So take-home pay does not fall krone for krone when you put more into pension.</p><h2>What does a higher own pension cost in take-home pay?</h2><p>Same salary, withholding rate, allowance and ATP as above, with different own pension percentages:</p><table><thead><tr><th>Own pension</th><th>Paid in per month</th><th>Take-home</th><th>Less take-home than with no pension</th></tr></thead><tbody>${pensRows}</tbody></table><p>At DKK ${f2(p10.employeePension)} of own pension, take-home pay falls by DKK ${f2(pz.net-p10.net)}. That is less than the amount going into the pension. The estimate applies only to this set-up. If your pension scheme is built differently or your employer also pays in, your payslip can differ.</p><h2>What is not included</h2><p>The estimate leaves out employer-paid pension, benefits in kind, supplements, payroll deductions, holiday pay and any adjustment on the annual statement. See the <a href="/en/method/">method</a> for what the engine does and <a href="/en/am-bidrag/">what the AM contribution applies to</a>. Try your own figures in the <a href="/en/">calculator</a>.</p>`;
 const amList=l==='da'?{yes:['A-indkomst (almindelig løn, løntilskud)','Honorarer, fx for et foredrag','Bestyrelseshonorarer','Feriepenge','Ferietillæg','Periodiske udgiftsgodtgørelser, som ikke er skattefri rejse- eller befordringsgodtgørelse','Fri bil','Fri kost og logi','Fri telefon og andre personalegoder','Overskud af selvstændig virksomhed','Gratialer','Udenlandske indkomster, fx løn og overskud af udenlandsk virksomhed'],no:['SU','Pension','Efterløn','Kontanthjælp','Revalideringsydelse','Ledighedsydelse','Fleksydelse','Dagpenge']}:{yes:['A income (ordinary salary, wage subsidy)','Fees, for example for giving a talk','Board fees','Holiday pay (feriepenge)','Holiday supplement (ferietillæg)','Periodic expense allowances that are not tax-free travel or commuting allowances','Company car','Free food and lodging','Free phone and other staff benefits','Profit from self-employment','Gratuities (gratialer)','Foreign income, for example salary and profit from a foreign business'],no:['SU (student grant)','Pension','Early retirement pay (efterløn)','Cash benefit (kontanthjælp)','Rehabilitation benefit (revalideringsydelse)','Benefit for people in flexible jobs on reduced hours (ledighedsydelse)','Flex benefit (fleksydelse)','Unemployment benefit (dagpenge)']};
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const amPage=l==='da'?`<h1>Hvad betaler du am-bidrag af?</h1><p>Am-bidrag (arbejdsmarkedsbidrag) er en skat på 8%. Fra og med 2026 betaler du først am-bidrag fra det år, du fylder 18. Arbejdsgiveren trækker det af lønnen efter ATP og eget pensionsbidrag, men før den øvrige skat. Listerne nedenfor følger Skats oversigt, kontrolleret 5. december 2026.</p><h2>Du betaler am-bidrag af</h2>${li(amList.yes)}<h2>Du betaler ikke am-bidrag af</h2>${li(amList.no)}<h2>Hvad betyder det for din udbetaling?</h2><p>Feriepenge og ferietillæg er med på listen. Når de bliver udbetalt, trækkes der altså også am-bidrag af dem. Er du i tvivl om en bestemt udbetaling, så spørg Skat eller se din lønseddel. Beregneren her regner kun med almindelig løn i penge. Se <a href="/da/payslip/">hele kæden fra brutto til netto</a>.</p><h2>B-indkomst og engangsbeløb</h2><p>Har du B-indkomst eller får honorarer som engangsbeløb, skal du selv sørge for at betale am-bidraget. En fast B-indkomst, du har registreret i forskudsopgørelsen, bliver regnet ind i dine B-skatterater. Dette overslag dækker ikke B-indkomst.</p><p>Kilde: <a href="https://skat.dk/borger/am-bidrag">Skat: am-bidrag</a>.</p>`:`<h1>What do you pay the AM contribution on?</h1><p>The AM contribution (arbejdsmarkedsbidrag) is an 8% tax. From 2026 you only start paying it from the year you turn 18. Your employer withholds it from your pay after ATP and your own pension, but before the other tax. The lists below follow the Danish Tax Agency's overview, checked on 5 December 2026.</p><h2>You pay AM on</h2>${li(amList.yes)}<h2>You do not pay AM on</h2>${li(amList.no)}<h2>What this means for your pay</h2><p>Holiday pay and the holiday supplement are on the list. When they are paid out, AM is also withheld from them. If you are unsure about a particular payment, ask the Tax Agency or check your payslip. The calculator here only models ordinary cash salary. See <a href="/en/payslip/">the whole chain from gross to net</a>.</p><h2>B income and lump sums</h2><p>If you have B income or receive fees as a lump sum, you must pay the AM contribution yourself. A fixed B income that you registered in your preliminary assessment is built into your B-tax instalments. This estimate does not cover B income.</p><p>Source: <a href="https://skat.dk/borger/am-bidrag">Skat: AM contribution (Danish)</a>.</p>`;
